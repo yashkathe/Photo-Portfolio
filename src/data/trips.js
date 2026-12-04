@@ -16,6 +16,7 @@ import shorelineLakePhotos from './photos/shoreline-lake-june-2026.json'
 import rainyDayPhotos from './photos/a-rainy-day-october-2026.json'
 import octoberFallPhotos from './photos/october-fall-new-hampshire-october-2026.json'
 import craterLakePhotos from './photos/crater-lake-national-park-october-2026.json'
+import acadiaPhotos from './photos/acadia-national-park-october-2026.json'
 
 const tripData = [
   {
@@ -23,6 +24,12 @@ const tripData = [
     location: 'Klamath County, Oregon, USA',
     date: 'October 2026',
     photos: craterLakePhotos,
+  },
+  {
+    title: 'Acadia National Park',
+    location: 'Hancock and Knox Counties, Maine, USA',
+    date: 'October 2026',
+    photos: acadiaPhotos,
   },
   {
     title: "'Experiencing the Peak Fall Season' in New Hampshire",
