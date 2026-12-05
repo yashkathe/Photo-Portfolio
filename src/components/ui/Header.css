@@ -31,6 +31,16 @@
   color: #d6d3ca;
 }
 
+.site-nav-contact {
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-nav-contact svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
 @media (max-width: 700px) {
   .site-nav {
     gap: 1rem;

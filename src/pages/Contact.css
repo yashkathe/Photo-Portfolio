@@ -1,0 +1,23 @@
+.contact-page {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.contact-page a {
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgb(216 201 158 / 35%);
+  color: #d8c99e;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  letter-spacing: 0.04em;
+  pointer-events: auto;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-page a:hover {
+  border-color: #eee7d2;
+  color: #eee7d2;
+}

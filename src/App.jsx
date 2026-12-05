@@ -8,6 +8,7 @@ import Footer from './components/ui/Footer'
 import Featured from './pages/Featured'
 import Gallery from './pages/Gallery'
 import Home from './pages/Home'
+import Contact from './pages/Contact'
 import TripPage from './pages/TripPage'
 import trips from './data/trips'
 
@@ -57,6 +58,7 @@ function App() {
   const { pathname, search } = useLocation()
   const navigate = useNavigate()
   const isHome = pathname === '/'
+  const isContact = pathname === '/contact'
 
   useEffect(() => {
     const fallbackPath = new URLSearchParams(search).get('p')
@@ -75,10 +77,11 @@ function App() {
         <Route path="/trips" element={<Timeline />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/featured" element={<Featured />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="/trips/:slug" element={<TripPage />} />
       </Routes>
 
-      {!isHome && <Footer />}
+      {!isHome && !isContact && <Footer />}
     </main>
   )
 }
