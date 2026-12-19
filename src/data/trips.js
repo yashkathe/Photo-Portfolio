@@ -17,8 +17,15 @@ import rainyDayPhotos from './photos/a-rainy-day-october-2026.json'
 import octoberFallPhotos from './photos/october-fall-new-hampshire-october-2026.json'
 import craterLakePhotos from './photos/crater-lake-national-park-october-2026.json'
 import acadiaPhotos from './photos/acadia-national-park-october-2026.json'
+import pointLobosPhotos from './photos/point-lobos-state-reserve-december-2026.json'
 
 const tripData = [
+  {
+    title: 'Point Lobos State Reserve',
+    location: 'Monterey County, California, USA',
+    date: 'December 2026',
+    photos: pointLobosPhotos,
+  },
   {
     title: 'Crater Lake National Park',
     location: 'Klamath County, Oregon, USA',
