@@ -18,6 +18,7 @@ import octoberFallPhotos from './photos/october-fall-new-hampshire-october-2026.
 import craterLakePhotos from './photos/crater-lake-national-park-october-2026.json'
 import acadiaPhotos from './photos/acadia-national-park-october-2026.json'
 import pointLobosPhotos from './photos/point-lobos-state-reserve-december-2026.json'
+import bryceCanyonPhotos from './photos/bryce-canyon-national-park-march-2026.json'
 
 const tripData = [
   {
@@ -121,6 +122,12 @@ const tripData = [
     location: 'Del Norte and Humboldt Counties, California, USA',
     date: 'April 2026',
     photos: redwoodAprilPhotos,
+  },
+  {
+    title: 'Bryce Canyon National Park',
+    location: 'Garfield and Kane Counties, Utah, USA',
+    date: 'March 2026',
+    photos: bryceCanyonPhotos,
   },
   {
     title: 'San Francisco',
