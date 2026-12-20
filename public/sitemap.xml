@@ -5,4 +5,44 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://photos.yashkathe.dev/trips</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://photos.yashkathe.dev/gallery</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://photos.yashkathe.dev/featured</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://photos.yashkathe.dev/contact</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url><loc>https://photos.yashkathe.dev/trips/point-lobos-state-reserve-december-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/crater-lake-national-park-october-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/acadia-national-park-october-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/experiencing-the-peak-fall-season-in-new-hampshire-october-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/a-rainy-day-in-new-york-city-october-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/golden-gate-park-september-19-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/ano-nuevo-state-park-september-06-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/abbotts-lagoon-muddy-hollow-september-05-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/great-basin-national-park-august-15-august-16-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/us-route-50-the-loneliest-road-in-america-august-14-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/redwood-national-park-july-18-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/shoreline-lake-june-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/sequoia-national-park-july-3-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/pinnacles-national-park-may-31-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/lassen-volcanic-national-park-may-21-may-22-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/san-francisco-april-4-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/redwood-national-park-april-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/san-francisco-february-12-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/point-reyes-national-seashore-january-22-2026</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://photos.yashkathe.dev/trips/san-francisco-august-2-2025</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

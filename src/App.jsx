@@ -11,6 +11,7 @@ import Home from './pages/Home'
 import Contact from './pages/Contact'
 import TripPage from './pages/TripPage'
 import trips from './data/trips'
+import Seo from './components/Seo'
 
 const dateHidden = { opacity: 0, y: 12 }
 const dateVisible = { opacity: 1, y: 0 }
@@ -70,6 +71,7 @@ function App() {
 
   return (
     <main className={`shell ${isHome ? 'home-shell' : ''}`}>
+      <Seo />
       <Header />
 
       <Routes>
