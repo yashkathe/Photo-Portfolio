@@ -80,26 +80,28 @@
 
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1px;
   gap: 1rem;
+  align-items: start;
 }
 
 .gallery-photo-button {
   position: relative;
   display: block;
+  width: 100%;
   overflow: hidden;
   padding: 0;
   border: 0;
-  background: #1b1c1a;
+  background: transparent;
   cursor: pointer;
   text-align: left;
 }
 
 .gallery-photo-button img {
   display: block;
-  aspect-ratio: 4 / 3;
+  height: auto;
   width: 100%;
-  object-fit: cover;
   transition: opacity 0.35s ease, transform 0.5s ease;
 }
 
@@ -152,7 +154,7 @@
   }
 
   .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
   }
 

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion as Motion } from 'framer-motion'
 import PhotoModal from '../components/PhotoModal'
 import { matchesPhotoFilter, photoFilters } from '../data/photoFilters'
@@ -13,12 +13,42 @@ const allPhotos = trips.flatMap((trip) =>
   })),
 )
 
+const groupedFilters = photoFilters.filter((filter) => filter.children)
+
 function Gallery() {
   const [activeFilter, setActiveFilter] = useState('all')
   const [expandedFilter, setExpandedFilter] = useState(null)
   const [selectedPhoto, setSelectedPhoto] = useState(null)
+  const gridRef = useRef(null)
 
   const visiblePhotos = allPhotos.filter((photo) => matchesPhotoFilter(photo, activeFilter))
+  const activeParentFilter = groupedFilters.find((filter) =>
+    filter.children.some((child) => child.value === activeFilter),
+  )
+
+  useEffect(() => {
+    const grid = gridRef.current
+    if (!grid) return undefined
+
+    const sizePhotos = () => {
+      const rowGap = parseFloat(getComputedStyle(grid).gap) || 0
+
+      grid.querySelectorAll('.gallery-photo-button').forEach((button) => {
+        const image = button.querySelector('img')
+        if (!image) return
+
+        const imageHeight = image.getBoundingClientRect().height
+        const rowSpan = Math.ceil((imageHeight + rowGap) / (1 + rowGap))
+        button.style.gridRowEnd = `span ${rowSpan}`
+      })
+    }
+
+    sizePhotos()
+    const observer = new ResizeObserver(sizePhotos)
+    grid.querySelectorAll('img').forEach((image) => observer.observe(image))
+
+    return () => observer.disconnect()
+  }, [activeFilter, visiblePhotos.length])
 
   return (
     <section className="gallery-page">
@@ -37,13 +67,20 @@ function Gallery() {
           <div className="gallery-filter-group" key={filter.value}>
             <Motion.button
               animate={{ opacity: activeFilter === filter.value ? 1 : 0.7 }}
-              className={activeFilter === filter.value ? 'is-active' : ''}
+              className={
+                activeFilter === filter.value ||
+                activeParentFilter?.value === filter.value
+                  ? 'is-active'
+                  : ''
+              }
               type="button"
               onClick={() => {
                 setActiveFilter(filter.value)
                 setExpandedFilter(filter.children ? filter.value : null)
               }}
-              aria-pressed={activeFilter === filter.value}
+              aria-pressed={
+                activeFilter === filter.value || activeParentFilter?.value === filter.value
+              }
               aria-expanded={filter.children ? expandedFilter === filter.value : undefined}
             >
               {filter.label}
@@ -76,20 +113,20 @@ function Gallery() {
         ))}
       </div>
 
-      <div className="gallery-grid">
+      <div className="gallery-grid" ref={gridRef}>
         {visiblePhotos.map((photo) => (
-            <button
+          <button
             className="gallery-photo-button"
-              key={photo.link}
-              type="button"
-              onClick={() => setSelectedPhoto(photo)}
+            key={photo.link}
+            type="button"
+            onClick={() => setSelectedPhoto(photo)}
           >
-              <img src={photo.link} alt={photo.title || photo.tripTitle} loading="lazy" />
-              <span className="gallery-photo-caption">
-                <strong>{photo.title}</strong>
-                <span>{photo.tripTitle}</span>
-              </span>
-            </button>
+            <img src={photo.link} alt={photo.title || photo.tripTitle} loading="lazy" />
+            <span className="gallery-photo-caption">
+              <strong>{photo.title}</strong>
+              <span>{photo.tripTitle}</span>
+            </span>
+          </button>
         ))}
       </div>
 

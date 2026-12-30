@@ -65,9 +65,11 @@
 }
 
 .trip-copy h2 {
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-style: italic;
-  font-weight: 400;
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .trip-copy p {
