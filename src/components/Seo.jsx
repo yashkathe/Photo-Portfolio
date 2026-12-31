@@ -25,16 +25,16 @@ function Seo() {
   useEffect(() => {
     let title = 'Yash Kathe | Photography Portfolio'
     let description =
-      "Yash Kathe's photography portfolio featuring selected images, travel photography, and visual work."
+      "Yash Kathe is a photographer and visual storyteller. Explore Yash Kathe's travel, landscape, wildlife, and nature photography."
     let url = `${siteUrl}${pathname}`
 
     if (trip) {
-      title = `${trip.title} by Yash Kathe | Photography`
-      description = `Explore ${trip.title} photography by Yash Kathe, photographed in ${trip.location}.`
+      title = `${trip.title} by Yash Kathe | Photography Portfolio`
+      description = `Explore ${trip.title} photography by Yash Kathe, photographed in ${trip.location}. Yash Kathe's travel and nature photography portfolio.`
       url = `${siteUrl}/trips/${trip.slug}`
     } else if (pathname === '/trips') {
-      title = 'Photography Trips | Yash Kathe'
-      description = 'Browse Yash Kathe’s photography trips, landscapes, wildlife, and travel photographs.'
+      title = 'Yash Kathe Photography Trips'
+      description = 'Browse Yash Kathe’s photography trips, including travel, landscape, wildlife, and nature photographs.'
     } else if (pathname === '/gallery') {
       title = 'Photography Gallery | Yash Kathe'
       description = 'View Yash Kathe’s full photography gallery.'
