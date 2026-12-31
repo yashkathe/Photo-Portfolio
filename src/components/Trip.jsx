@@ -31,7 +31,7 @@ const tripCopyTransition = {
   ease: [0.22, 1, 0.36, 1],
 }
 
-function Trip({ slug, title, location, photo }) {
+function Trip({ slug, title, location, photo, isSeriesEpisode, placeholderPhoto }) {
   const [isHovered, setIsHovered] = useState(false)
 
   return (
@@ -56,11 +56,18 @@ function Trip({ slug, title, location, photo }) {
           />
         ) : (
           <Motion.div
-            className="trip-photo"
-            aria-hidden="true"
+            className="trip-photo trip-placeholder-container"
             animate={isHovered ? tripPhotoHover : tripPhotoRest}
             transition={tripPhotoTransition}
-          />
+          >
+            {placeholderPhoto && (
+              <Motion.img
+                className="trip-placeholder-photo"
+                src={placeholderPhoto}
+                alt={`${title} coming soon`}
+              />
+            )}
+          </Motion.div>
         )}
         <Motion.div
           className="trip-details"
@@ -72,6 +79,9 @@ function Trip({ slug, title, location, photo }) {
             animate={isHovered ? tripCopyHover : tripCopyRest}
             transition={tripCopyTransition}
           >
+            {!photo && isSeriesEpisode && (
+              <span className="trip-coming-soon">Coming soon</span>
+            )}
             <h2>{title}</h2>
           </Motion.div>
         </Motion.div>

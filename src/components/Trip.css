@@ -72,6 +72,30 @@
   letter-spacing: -0.02em;
 }
 
+.trip-coming-soon {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #b4b3ac;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.trip-placeholder-photo {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  opacity: 0.65;
+}
+
+.trip-placeholder-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
 .trip-copy p {
   margin: 0;
   color: #b4b3ac;

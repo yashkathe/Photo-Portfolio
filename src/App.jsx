@@ -17,6 +17,8 @@ const dateHidden = { opacity: 0, y: 12 }
 const dateVisible = { opacity: 1, y: 0 }
 const dateViewport = { once: true, amount: 0.3 }
 const dateTransition = { duration: 0.5, ease: 'easeOut', delay: 0.15 }
+const comingSoonPhoto =
+  'https://i.pinimg.com/1200x/4c/32/b0/4c32b04c123a774992fe91eed1b209ba.jpg'
 
 function Timeline() {
   const timelineRef = useRef(null)
@@ -47,7 +49,11 @@ function Timeline() {
     <section ref={timelineRef} className="timeline" aria-label="Travel timeline">
       <Motion.div className="timeline-progress" style={progressStyle} aria-hidden="true" />
       {groupedTrips.map((group) => group.series ? (
-        <section className="trip-series" aria-label={group.series} key={group.series}>
+        <section
+          className="trip-series trip-series-right"
+          aria-label={group.series}
+          key={group.series}
+        >
           <header className="trip-series-header">
             <h2>{group.series}</h2>
             <p>{group.episodes.length} {group.episodes.length === 1 ? 'episode' : 'episodes'}</p>
@@ -58,7 +64,12 @@ function Timeline() {
                 className="timeline-marker trip-series-entry-marker"
                 aria-hidden="true"
               />
-              <Trip {...episode} photo={episode.photos[0]?.link} />
+              <Trip
+                {...episode}
+                photo={episode.photos[0]?.link}
+                isSeriesEpisode
+                placeholderPhoto={episode.photos.length === 0 ? comingSoonPhoto : undefined}
+              />
               <div className="timeline-date">
                 <span className="timeline-location">{episode.location}</span>
                 <span>{episode.date}</span>

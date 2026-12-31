@@ -34,7 +34,7 @@ function TripPage() {
             </button>
           ))
         ) : (
-          <p>Photos for this trip will appear here.</p>
+          <p>{trip.series ? `Coming soon: ${trip.title}` : 'Photos for this trip will appear here.'}</p>
         )}
       </div>
       <AnimatePresence>

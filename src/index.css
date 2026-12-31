@@ -100,6 +100,16 @@ h1 {
   justify-self: start;
 }
 
+.trip-series-right .trip-series-entry .trip-link {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.trip-series-right .trip-series-entry .timeline-date {
+  grid-column: 1;
+  justify-self: end;
+}
+
 .trip-series-entry-marker {
   top: auto;
   bottom: -2.5rem;
@@ -221,6 +231,11 @@ h1 {
   }
 
   .trip-series-entry .trip-link {
+    grid-column: auto;
+  }
+
+  .trip-series-right .trip-series-entry .trip-link,
+  .trip-series-right .trip-series-entry .timeline-date {
     grid-column: auto;
   }
 

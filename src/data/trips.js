@@ -27,9 +27,33 @@ const tripData = [
     episodes: [
       {
         title: 'Hoover Dam',
-        location: 'Hoover Dam, Arizona / Nevada, USA',
+        location: 'Mohave County, Arizona and Clark County, Nevada, USA',
         date: 'December 2026',
         photos: hooverDamPhotos,
+      },
+      {
+        title: 'US Highway 89',
+        location: 'Coconino County, Arizona, USA',
+        date: 'Coming soon',
+        photos: [],
+      },
+      {
+        title: 'Grand Canyon National Park',
+        location: 'Coconino and Mohave Counties, Arizona, USA',
+        date: 'Coming soon',
+        photos: [],
+      },
+      {
+        title: 'Petrified Forest National Park',
+        location: 'Apache and Navajo Counties, Arizona, USA',
+        date: 'Coming soon',
+        photos: [],
+      },
+      {
+        title: 'Route 66',
+        location: 'Mohave, Yavapai, Coconino and Navajo Counties, Arizona, USA',
+        date: 'Coming soon',
+        photos: [],
       },
     ],
   },

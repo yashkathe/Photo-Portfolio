@@ -102,6 +102,8 @@
   display: block;
   height: auto;
   width: 100%;
+  max-width: 100%;
+  object-fit: contain;
   transition: opacity 0.35s ease, transform 0.5s ease;
 }
 
@@ -166,5 +168,15 @@
 @media (max-width: 440px) {
   .gallery-grid {
     grid-template-columns: 1fr;
+  }
+
+  .gallery-photo-button {
+    height: auto;
+  }
+
+  .gallery-photo-button img {
+    height: auto;
+    max-height: none;
+    object-fit: contain;
   }
 }
