@@ -28,14 +28,52 @@ function Timeline() {
     scaleY: scrollYProgress,
     transformOrigin: 'top',
   }
+  const groupedTrips = trips.reduce((groups, trip) => {
+    if (!trip.series) {
+      groups.push({ trip })
+      return groups
+    }
+
+    const series = groups.find((group) => group.series === trip.series)
+    if (series) {
+      series.episodes.push(trip)
+    } else {
+      groups.push({ series: trip.series, episodes: [trip] })
+    }
+    return groups
+  }, [])
 
   return (
     <section ref={timelineRef} className="timeline" aria-label="Travel timeline">
       <Motion.div className="timeline-progress" style={progressStyle} aria-hidden="true" />
-      {trips.map((trip) => (
-        <div className="timeline-entry" key={trip.slug}>
+      {groupedTrips.map((group) => group.series ? (
+        <section className="trip-series" aria-label={group.series} key={group.series}>
+          <header className="trip-series-header">
+            <h2>{group.series}</h2>
+            <p>{group.episodes.length} {group.episodes.length === 1 ? 'episode' : 'episodes'}</p>
+          </header>
+          {group.episodes.map((episode) => (
+            <div className="trip-series-entry timeline-entry" key={episode.slug}>
+              <span
+                className="timeline-marker trip-series-entry-marker"
+                aria-hidden="true"
+              />
+              <Trip {...episode} photo={episode.photos[0]?.link} />
+              <div className="timeline-date">
+                <span className="timeline-location">{episode.location}</span>
+                <span>{episode.date}</span>
+                <span className="timeline-photo-count">
+                  {episode.photos.length} photos
+                </span>
+              </div>
+              <span className="trip-series-end-label">End of {group.series}</span>
+            </div>
+          ))}
+        </section>
+      ) : (
+        <div className="timeline-entry" key={group.trip.slug}>
           <span className="timeline-marker" aria-hidden="true" />
-          <Trip {...trip} photo={trip.photos[0]?.link} />
+          <Trip {...group.trip} photo={group.trip.photos[0]?.link} />
           <Motion.time
             className="timeline-date"
             initial={dateHidden}
@@ -43,10 +81,10 @@ function Timeline() {
             viewport={dateViewport}
             transition={dateTransition}
           >
-            <span className="timeline-location">{trip.location}</span>
-            <span>{trip.date}</span>
+            <span className="timeline-location">{group.trip.location}</span>
+            <span>{group.trip.date}</span>
             <span className="timeline-photo-count">
-              {trip.photos.length} {trip.photos.length === 1 ? 'photo' : 'photos'}
+              {group.trip.photos.length} {group.trip.photos.length === 1 ? 'photo' : 'photos'}
             </span>
           </Motion.time>
         </div>

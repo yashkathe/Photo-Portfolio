@@ -16,7 +16,7 @@ function TripPage() {
 
   return (
     <section className="trip-page">
-      <Link className="trip-page-back" to="/">Back to timeline</Link>
+      <Link className="trip-page-back" to="/trips">Back to timeline</Link>
       <header className="trip-page-header">
         <h1>{trip.title}</h1>
         <time>{trip.date}</time>

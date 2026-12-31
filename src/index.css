@@ -57,6 +57,68 @@ h1 {
   margin: 0 auto;
 }
 
+.trip-series {
+  display: grid;
+  gap: 3.5rem;
+}
+
+.trip-series-header {
+  position: relative;
+  z-index: 4;
+  justify-self: end;
+  width: calc(50% - 2.5rem);
+  box-sizing: border-box;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #3b3c38;
+  text-align: left;
+}
+
+.trip-series-header h2 {
+  margin: 0;
+  color: #d6d3ca;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.trip-series-header p {
+  margin: 0.45rem 0 0;
+  color: #898a83;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.trip-series-entry .timeline-date {
+  grid-column: 1;
+  justify-self: end;
+}
+
+.trip-series-entry .trip-link {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.trip-series-entry-marker {
+  top: auto;
+  bottom: -2.5rem;
+}
+
+.trip-series-end-label {
+  position: absolute;
+  z-index: 3;
+  top: calc(50% + 12.25rem);
+  left: calc(50% + 2.75rem);
+  transform: none;
+  color: #898a83;
+  font-size: 0.65rem;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 .timeline::before {
   position: absolute;
   top: 0;
@@ -147,6 +209,31 @@ h1 {
   .timeline {
     gap: 3rem;
     padding-left: 2rem;
+  }
+
+  .trip-series-header {
+    justify-self: start;
+    width: auto;
+  }
+
+  .trip-series-entry .timeline-date {
+    grid-column: auto;
+  }
+
+  .trip-series-entry .trip-link {
+    grid-column: auto;
+  }
+
+  .trip-series-end-label {
+    top: auto;
+    bottom: -2.25rem;
+    left: 0;
+    transform: none;
+  }
+
+  .trip-series-entry-marker {
+    top: 50%;
+    bottom: auto;
   }
 
   .timeline::before {

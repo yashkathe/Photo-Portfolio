@@ -18,9 +18,21 @@ import octoberFallPhotos from './photos/october-fall-new-hampshire-october-2026.
 import craterLakePhotos from './photos/crater-lake-national-park-october-2026.json'
 import acadiaPhotos from './photos/acadia-national-park-october-2026.json'
 import pointLobosPhotos from './photos/point-lobos-state-reserve-december-2026.json'
+import hooverDamPhotos from './photos/az-hoover-dam-december-2026.json'
 import bryceCanyonPhotos from './photos/bryce-canyon-national-park-march-2026.json'
 
 const tripData = [
+  {
+    series: 'Arizona Series',
+    episodes: [
+      {
+        title: 'Hoover Dam',
+        location: 'Hoover Dam, Arizona / Nevada, USA',
+        date: 'December 2026',
+        photos: hooverDamPhotos,
+      },
+    ],
+  },
   {
     title: 'Point Lobos State Reserve',
     location: 'Monterey County, California, USA',
@@ -157,9 +169,20 @@ function createTripSlug(trip) {
     .replace(/^-|-$/g, '')
 }
 
-const trips = tripData.map((trip) => ({
-  ...trip,
-  slug: createTripSlug(trip),
-}))
+const trips = tripData.flatMap((item) => {
+  if (item.episodes) {
+    return item.episodes.map((episode, index) => ({
+      ...episode,
+      series: item.series,
+      episode: index + 1,
+      slug: createTripSlug(episode),
+    }))
+  }
+
+  return [{
+    ...item,
+    slug: createTripSlug(item),
+  }]
+})
 
 export default trips
